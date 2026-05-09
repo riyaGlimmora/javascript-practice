@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>JS Practice</title>
+</head>
+<body>
+
+   <h1>Hello JavaScript</h1>
+   <button onClick = display()>Display Name</button>
+   <button onClick = loop_while(3)>For Loop </button>
+   <button onClick = object_demo()>Object</button>
+   <button onClick = array_demo()>Array</button>
+   <button onClick = conditions_demo()>Conditions</button>
+
+   <script>
+      let name = "Riya";
+
+      console.log(name);
+
+      document.write(name);
+
+      function display() {
+        alert(name);
+        
+      }
+
+      function loop_while(i){
+        while(i>0)
+      {
+        console.log(i);
+        i--;
+      }
+
+      }
+
+      function object_demo()
+      {
+        let user={
+            name : "John",
+            age : "25",
+        }
+
+        console.log(user.name);
+      }
+
+      function array_demo(){
+        let fruits=["apple","mango"];
+        for(let i=0; i< fruits.length; i++)
+      {
+        console.log(fruits[i]);
+      }
+      console.log("After Operations")
+      fruits.push("Grapes");
+      fruits.pop();
+      fruits.shift();
+      fruits.unshift("Orange");
+
+        for(let i=0; i< fruits.length; i++)
+      {
+        console.log(fruits[i]);
+      }
+
+      }
+
+      function conditions_demo(){
+        let var1=17;
+        if(var1>18)
+      {
+        console.log("You are eligible");
+      }
+      else{
+        console.log("You are not eligible");
+      }
+
+      }
+
+   </script>
+
+</body>
+</html>

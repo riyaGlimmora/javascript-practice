@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Weather App</title>
+
+    <style>
+
+        body
+        {
+            font-family: Arial;
+
+            background: #f4f4f4;
+        }
+
+        .container
+        {
+            width: 400px;
+
+            margin: auto;
+
+            margin-top: 50px;
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            box-shadow: 0px 0px 10px gray;
+
+            text-align: center;
+        }
+
+        input
+        {
+            padding: 10px;
+
+            width: 200px;
+
+            margin-right: 10px;
+        }
+
+        button
+        {
+            padding: 10px 15px;
+
+            background: darkblue;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        button:hover
+        {
+            background: blue;
+        }
+
+        .weather-card
+        {
+            
+            margin-top: 20px;
+
+            padding: 20px;
+
+            background: #e8f0ff;
+
+            border-radius: 10px;
+            
+        }
+
+        @media(max-width: 500px)
+        {
+            .container
+            {
+                width: 90%;
+                padding: 15px;
+            }
+
+            input
+            {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            button
+            {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Weather App</h1>
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Enter city"
+        >
+
+        <button onclick="getWeather()">
+            Search
+        </button>
+
+        <div id="weather"></div>
+
+    </div>
+
+    <script>
+
+        async function getWeather()
+        {
+            let city =
+            document.getElementById("city").value;
+
+            if(city === "")
+            {
+                alert("Enter city name");
+                return;
+            }
+
+            try
+            {
+                document.getElementById("weather").innerHTML =
+                "<p>Loading weather...</p>";
+
+                let response =
+                await fetch(
+                    `https://wttr.in/${city}?format=j1`
+                );
+
+                let data =
+                await response.json();
+
+                let current =
+                data.current_condition[0];
+
+                document.getElementById("weather").innerHTML =
+                `
+                <div class="weather-card">
+
+                    <h2>${city}</h2>
+
+                    <p>
+                        Temperature:
+                        ${current.temp_C} °C
+                    </p>
+
+                    <p>
+                        Weather:
+                        ${current.weatherDesc[0].value}
+                    </p>
+
+                    <img
+                        src="${current.weatherIconUrl[0].value}"
+                    >
+
+                    <p>
+                        Humidity:
+                        ${current.humidity}
+                    </p>
+
+                    <p>
+                        Wind Speed:
+                        ${current.windspeedKmph} km/h
+                    </p>
+
+                </div>
+                `;
+            }
+
+            catch(error)
+            {
+                document.getElementById("weather").innerHTML =
+                "<p>City not found</p>";
+            }
+        }
+
+        document
+            .getElementById("city")
+            .addEventListener("keypress", function(event)
+            {
+                if(event.key === "Enter")
+                {
+                    getWeather();
+                }
+            });
+
+    </script>
+
+</body>
+
+</html>

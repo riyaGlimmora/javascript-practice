@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Counter App
+        </title>
+    </head>
+
+    <body>
+        <h1>
+            Let's make your counting easier !!!
+        </h1>
+
+        <p id="count"></p>
+        <br>
+        <button onclick="increase_count()">Increase</button>
+        <button onclick="decrease_count()">Decrease</button>
+        <button onclick="reset_count()">Reset</button>
+    </body>
+
+    <script>
+        let count =0;
+        function increase_count()
+        {
+            count++;
+            display_count();
+        }
+
+        function decrease_count()
+        {
+            count--;
+            display_count()
+        }
+
+        function reset_count()
+        {
+            count=0;
+            display_count();
+        }
+
+        function display_count()
+        {
+            let counter=document.getElementById("count");
+            counter.innerHTML="Count="+count;
+
+            if(count>0)
+            {
+                counter.style.color="green";
+
+            }
+            else if(count<0)
+            {
+                counter.style.color="red";
+            }
+            else
+            {
+                counter.style.color="black";
+            }
+        }
+    </script>
+</html>

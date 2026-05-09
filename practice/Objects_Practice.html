@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Objects Practice</title>
+</head>
+
+<body>
+
+    <h1>Student Information</h1>
+
+    <button onclick="showStudents()">
+        Show Students
+    </button>
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="removeStudent()">Remove Student</button>
+
+    <p id="result"></p>
+
+    <script>
+
+        let students = [
+
+            {
+                name: "Riya",
+                age: 20
+            },
+
+            {
+                name: "Aman",
+                age: 21
+            },
+
+            {
+                name: "Priya",
+                age: 19
+            },
+
+            {
+                name : "Sakshi",
+                age: 20
+            }
+
+        ];
+
+        function showStudents()
+        {
+            let output = "";
+
+            for(let i = 0; i < students.length; i++)
+            {
+                output +=
+                `Name:  ${students[i].name }
+                 | Age: ${students[i].age}
+                <br><br>`;
+            }
+
+            document.getElementById("result").innerHTML =
+            output;
+        }
+
+        function addStudent()
+        {
+            let name = prompt("Enter name:");
+            let age = prompt("Enter Age:");
+
+            students.push({name,age});
+            showStudents();
+        }
+
+        function removeStudent()
+        {
+            let name = prompt("Enter name to remove:");
+                
+            let found = false;
+
+            for(let i = 0; i < students.length; i++)
+            {
+                if(name == students[i].name)
+                {
+                    students.splice(i,1);
+
+                    found = true;
+
+                    break;
+                }
+            }
+
+            if(found == false)
+            {
+                alert("Student does not exist");
+            }
+
+            showStudents();
+                }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Arrays Practice</title>
+</head>
+
+<body>
+
+    <h1>Array Practice</h1>
+
+    <button onclick="showArray()">
+        Show Array
+    </button>
+
+    <button onclick="addFruit()">
+        Add Fruit
+    </button>
+
+    <button onclick="removeFruit()">
+        Remove Fruit
+    </button>
+    <button onclick="addFirst()">
+        Add First
+    </button>
+    <button onclick="removeFirst()">
+        Remove First
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+        let fruits =["Apple", "Mango", "Banana"];
+
+        function showArray()
+        {
+            document.getElementById("result").innerHTML = fruits;
+
+            checklength();
+
+            includeApple();
+        }
+
+        function addFruit()
+        {
+            fruits.push("Orange");
+            showArray();
+        }
+
+        function removeFruit()
+        {
+            fruits.pop();
+            showArray();
+        }
+
+        function addFirst()
+        {
+            fruits.unshift("Grapes");
+            showArray();
+        }
+
+        function removeFirst()
+        {
+            fruits.shift();
+            showArray();
+        }
+
+        function checklength()
+        {
+            console.log(fruits.length);
+        }
+
+        function includeApple()
+        {
+            console.log( "Contains Apple: " + fruits.includes("Apple"));
+        }
+
+    </script>
+
+</body>
+</html>

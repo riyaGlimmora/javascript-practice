@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ForEach Practice</title>
+</head>
+
+<body>
+
+    <h1>Student Information</h1>
+
+    <button onclick="showStudents()">
+        Show Students
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+
+        let students = [
+
+            {
+                name: "Riya",
+                age: 20
+            },
+
+            {
+                name: "Aman",
+                age: 21
+            },
+
+            {
+                name: "Priya",
+                age: 19
+            },
+
+            {
+                name : "Sakshi",
+                age: 20
+            }
+
+        ];
+
+        function showStudents()
+        {
+            let output = "";
+
+            students.forEach(function(student) 
+            {
+                output += student.name + "<br>";
+            });
+            document.getElementById("result").innerHTML =
+            output;
+        }
+
+        let stud = students.map(function(student) 
+        {
+            return student.name.toUpperCase();
+        });
+
+        let ages = students.filter(function(student) 
+        {
+            return student.age >= 20;
+        });
+
+        console.log(stud);
+        console.log(ages);
+
+        
+    </script>
+
+</body>
+</html>

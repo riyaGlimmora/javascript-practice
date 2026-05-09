@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Functions</title>
+    </head>
+    <body>
+        <h1>
+            Calculator
+        </h1>
+        <input type="number" id="num1">
+        <input type="number" id="num2"><br><br>
+
+        <button onclick="add()">Addition</button>
+        <button onclick="sub()">Substraction</button>
+        <button onclick="mul()">Multiplication</button>
+        <button onclick="div()">Division</button>
+        <p id="result"></p>
+
+        <script>
+
+            function add()
+            {
+                let num1 = Number(document.getElementById("num1").value);
+                let num2 = Number(document.getElementById("num2").value);
+                if(num1=="" || num2=="")
+                {
+                    alert("Please enter both numbers");
+                }
+                else
+                {
+                    let result = num1 + num2;
+                    document.getElementById("result").innerHTML =
+                    "Addition: " + result;
+
+                }
+            }
+
+            function sub()
+            {
+                let num1 = Number(document.getElementById("num1").value);
+                let num2 = Number(document.getElementById("num2").value);
+                if(num1=="" || num2=="")
+                {
+                    alert("Please enter both numbers");
+                }
+                else
+                {
+                    let result = num1 - num2;
+                    document.getElementById("result").innerHTML =
+                    "Substraction: " + result;
+
+                }
+
+            }
+
+            function mul()
+            {
+                let num1 = Number(document.getElementById("num1").value);
+                let num2 = Number(document.getElementById("num2").value);
+                 if(num1=="" || num2=="")
+                {
+                    alert("Please enter both numbers");
+                }
+                else
+                {
+                    let result = num1 * num2;
+                    document.getElementById("result").innerHTML =
+                    "Multiplication: " + result;
+
+                }
+              
+            }
+
+            function div()
+            {
+                let num1 = Number(document.getElementById("num1").value);
+                let num2 = Number(document.getElementById("num2").value);
+                 if(num1=="" || num2=="")
+                {
+                    alert("Please enter both numbers");
+                }
+                else
+                {
+                    let result = num1 / num2;
+                    document.getElementById("result").innerHTML =
+                    "Division: " + result;
+
+                }
+               
+            }
+        
+        </script>
+
+    </body>
+</html>

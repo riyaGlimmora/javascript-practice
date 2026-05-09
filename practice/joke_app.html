@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Joke Generator</title>
+    </head>
+
+    <body>
+
+        <h1>Random Joke</h1>
+
+        <button onclick="getJoke()">
+            Get Joke
+        </button>
+
+        <p id="joke"></p>
+        <script>
+
+            async function getJoke()
+            {
+                try
+                {
+                    document.getElementById("joke").innerHTML =
+                        "Loading...";
+                    let response =
+                    await fetch(
+                        "https://official-joke-api.appspot.com/random_joke"
+                    );
+
+                    let data =
+                    await response.json();
+
+                    document.getElementById("joke").innerHTML =
+                    data.setup +
+                    "<br><br>" +
+                    data.punchline;
+                }
+
+                catch(error)
+                {
+                    document.getElementById("joke").innerHTML =
+                    "Failed to load joke.";
+                }
+}
+        </script>
+
+    </body>
+</html>
